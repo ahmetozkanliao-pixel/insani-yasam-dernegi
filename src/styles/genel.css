@@ -57,7 +57,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .logo img { height: 56px; width: auto; }
 .ana-menu { display: flex; gap: 4px; margin-left: -12px; }
 .menu-oge { position: relative; }
-.menu-link { display: inline-flex; align-items: center; gap: 4px; padding: 30px 12px; font-weight: 600; color: var(--kara); font-size: 16px; white-space: nowrap; }
+.menu-link { display: inline-flex; align-items: center; gap: 4px; padding: 30px 10px; font-weight: 600; color: var(--kara); font-size: 16px; white-space: nowrap; }
 .menu-link .ikon { color: var(--soluk); transition: transform .15s; }
 .menu-oge:hover .menu-link, .menu-link.aktif { color: var(--ana); }
 .menu-oge:hover .menu-link .ikon { transform: rotate(180deg); }
@@ -273,11 +273,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hata-sayfa h1 { font-size: clamp(38px, 5vw, 60px); margin-bottom: 14px; }
 .hata-sayfa p { margin-bottom: 26px; max-width: 480px; }
 
-@media (max-width: 1080px) {
+@media (max-width: 1200px) {
   .baslik-ic { grid-template-columns: auto 1fr; min-height: 74px; }
   .ana-menu, .metin-link { display: none; }
   .logo img { height: 48px; }
   .menu-dugme { display: block; }
+}
+@media (max-width: 1080px) {
   .alan-izgara { grid-template-columns: repeat(3, 1fr); }
   .katki-liste { grid-template-columns: repeat(2, 1fr); }
   .metin-duzen { grid-template-columns: 1fr; gap: 40px; }
@@ -325,4 +327,61 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+}
+
+/* darülaceze */
+.dar-tanitim { grid-template-columns: 7fr 4fr; align-items: start; }
+.dar-tanitim p { margin-bottom: 14px; }
+.dar-rakam { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--cizgi); border: 1px solid var(--cizgi); border-radius: var(--r); overflow: hidden; }
+.dar-rakam li { background: #fff; padding: 22px 20px; }
+.dar-rakam strong { display: block; font-size: 30px; line-height: 1.1; color: var(--ana); font-weight: 800; }
+.dar-rakam span { font-size: 15px; color: var(--soluk); }
+.dar-grup + .dar-grup { margin-top: 44px; }
+.dar-grup > h3 { font-size: 15px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--soluk); margin-bottom: 16px; }
+.dar-izgara { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.dar-alan { font-size: 13px; font-weight: 650; color: var(--ana-orta); margin-bottom: 4px; }
+.dar-kart { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--cizgi); border-radius: var(--r); padding: 24px; transition: border-color .15s, box-shadow .15s; }
+.dar-kart:hover { border-color: var(--ana); box-shadow: 0 10px 30px rgba(4,43,41,.08); }
+.dar-kart .ikon-kutu { width: 46px; height: 46px; border-radius: 50%; background: var(--ana-acik); color: var(--ana); display: grid; place-items: center; margin-bottom: 16px; }
+.dar-no { position: absolute; top: 20px; right: 22px; font-family: var(--serif); font-size: 28px; color: var(--cizgi); line-height: 1; }
+.dar-kart h4 { font-size: 20px; margin: 0 0 6px; color: var(--kara); }
+.dar-kart:hover h4 { color: var(--ana); }
+.dar-kart > p { font-size: 15.5px; line-height: 1.5; margin-bottom: 16px; }
+.dar-kart dl { margin: auto 0 16px; border-top: 1px solid var(--cizgi); }
+.dar-kart dl div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--cizgi); font-size: 14.5px; }
+.dar-kart dt { color: var(--soluk); }
+.dar-kart dd { margin: 0; color: var(--kara); font-weight: 650; text-align: right; }
+.dar-liste { border-top: 1px solid var(--cizgi); }
+.dar-liste li { display: grid; grid-template-columns: 130px 1fr 120px; gap: 20px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--cizgi); }
+.dar-liste strong { color: var(--kara); display: block; font-size: 17px; }
+.dar-liste p { font-size: 15px; line-height: 1.5; margin-top: 2px; }
+.dar-liste time { font-size: 14.5px; color: var(--soluk); text-align: right; }
+.dar-durum { justify-self: start; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: var(--ana); color: #fff; white-space: nowrap; }
+.dar-durum.devam { background: var(--ana-acik); color: var(--ana); }
+.dar-ozet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 36px 0 0; }
+.dar-ozet div { background: var(--kagit); border: 1px solid var(--cizgi); border-radius: var(--r); padding: 18px 20px; }
+.dar-ozet dt, .dar-etki dt { font-size: 14px; color: var(--soluk); }
+.dar-ozet dd { margin: 2px 0 0; font-size: 22px; font-weight: 750; color: var(--ana); line-height: 1.25; }
+.metin ul.dar-kapsam { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+.dar-etki { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 20px; }
+.dar-etki div { border-left: 3px solid var(--ana); padding: 4px 0 4px 14px; }
+.dar-etki dd { margin: 2px 0 0; color: var(--kara); font-weight: 650; }
+.dar-takvim { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; counter-reset: t; }
+.dar-takvim li { counter-increment: t; background: var(--kagit); border-radius: 10px; padding: 14px; }
+.dar-takvim li::before { content: counter(t); display: block; font-family: var(--serif); font-size: 22px; color: var(--ana-orta); line-height: 1; margin-bottom: 6px; }
+.dar-takvim strong { display: block; color: var(--kara); font-size: 15.5px; }
+.dar-takvim span { font-size: 14.5px; color: var(--soluk); }
+.dar-not { font-size: 14px; color: var(--soluk); }
+@media (max-width: 1200px) {
+  .dar-izgara { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 1080px) {
+  .dar-tanitim { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .dar-izgara, .dar-ozet, .dar-etki, .metin ul.dar-kapsam { grid-template-columns: 1fr; }
+  .dar-takvim { grid-template-columns: 1fr 1fr; }
+  .dar-liste li { grid-template-columns: 1fr; gap: 6px; }
+  .dar-liste time { text-align: left; }
+  .dar-rakam strong { font-size: 24px; }
 }

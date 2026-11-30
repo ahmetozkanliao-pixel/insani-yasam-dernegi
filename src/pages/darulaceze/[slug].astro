@@ -1,0 +1,47 @@
+---
+import Sayfa from '../../layouts/Sayfa.astro';
+import SayfaBasi from '../../components/SayfaBasi.astro';
+import Ikon from '../../components/Ikon.astro';
+import { projeler } from '../../data/darulaceze.js';
+
+export function getStaticPaths() {
+  return projeler.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const digerleri = projeler.filter((x) => x.slug !== p.slug);
+---
+<Sayfa baslik={p.kisaAd} aciklama={p.ozet}>
+  <SayfaBasi baslik={p.ad} ust={`Darülaceze · ${p.alan}`} yol={[{ ad: 'Darülaceze Projeleri', href: '/darulaceze' }]} ozet={p.ozet} />
+  <div class="kap">
+    <dl class="dar-ozet">
+      <div><dt>Tahmini bütçe</dt><dd>{p.butce}</dd></div>
+      <div><dt>Proje süresi</dt><dd>{p.sure}</dd></div>
+      <div><dt>{p.olcu[0]}</dt><dd>{p.olcu[1]}</dd></div>
+    </dl>
+  </div>
+  <div class="kap metin-duzen">
+    <div class="metin">
+      <h2>Projenin amacı</h2>
+      <p>{p.amac}</p>
+      <h2>Neden şimdi?</h2>
+      <ul>{p.neden.map((n) => <li>{n}</li>)}</ul>
+      <h2>Proje kapsamı</h2>
+      <ul class="dar-kapsam">{p.kapsam.map((k) => <li>{k}</li>)}</ul>
+      <h2>Bu proje ne kazandıracak?</h2>
+      <ul>{p.kazanim.map((k) => <li>{k}</li>)}</ul>
+      <h2>Beklenen sosyal etki</h2>
+      <dl class="dar-etki">{p.etki.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+      <h2>Proje takvimi</h2>
+      <ol class="dar-takvim">{p.takvim.map(([a, b]) => <li><strong>{a}</strong><span>{b}</span></li>)}</ol>
+      <p class="dar-not">Not: Nihai rakamlar teknik keşif, proje geliştirme ve satın alma süreci doğrultusunda güncellenecektir.</p>
+    </div>
+    <aside class="yan-kutu">
+      <h2>Bu projeye destek olun</h2>
+      <p>Kurumunuzla bu projeyi üstlenmek ya da desteklemek için bize yazın; kapsam ve protokol sürecini Darülaceze ile birlikte planlayalım.</p>
+      <a class="dugme ana" href="/darulaceze#basvuru"><Ikon ad="bina" boyut={18} /> Görüşme talep edin</a>
+      <nav class="yan-linkler" style="margin-top:22px">
+        {digerleri.map((d) => <a href={`/darulaceze/${d.slug}`}>{d.kisaAd}</a>)}
+      </nav>
+    </aside>
+  </div>
+</Sayfa>

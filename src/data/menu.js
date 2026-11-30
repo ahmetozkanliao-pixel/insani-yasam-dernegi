@@ -1,5 +1,6 @@
 import { alanlar } from './alanlar.js';
 import { katkilar } from './katkilar.js';
+import { projeler } from './darulaceze.js';
 
 export const menu = [
   {
@@ -43,6 +44,16 @@ export const menu = [
       {
         baslik: 'Siz de katılın',
         linkler: katkilar.map((k) => ({ ad: k.ad, href: k.href })),
+      },
+    ],
+  },
+  {
+    ad: 'Darülaceze',
+    href: '/darulaceze',
+    gruplar: [
+      {
+        baslik: 'Okmeydanı Yerleşkesi projeleri',
+        linkler: [{ ad: 'Tüm projeler', href: '/darulaceze' }, ...projeler.map((p) => ({ ad: p.kisaAd, href: `/darulaceze/${p.slug}` }))],
       },
     ],
   },

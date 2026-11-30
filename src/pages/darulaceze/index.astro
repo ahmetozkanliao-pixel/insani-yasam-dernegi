@@ -1,0 +1,124 @@
+---
+import Sayfa from '../../layouts/Sayfa.astro';
+import SayfaBasi from '../../components/SayfaBasi.astro';
+import Ikon from '../../components/Ikon.astro';
+import Form from '../../components/Form.astro';
+import { darulaceze, hedefler, projeler, tamamlananlar, surec, degerler } from '../../data/darulaceze.js';
+---
+<Sayfa baslik="Darülaceze Projeleri" aciklama="Darülaceze Okmeydanı Tarihî Yerleşkesi 2026-2027 kurumsal sosyal yatırım projeleri ve kurumsal iş birliği.">
+  <SayfaBasi
+    baslik="Darülaceze Projeleri"
+    ust="Kurumsal iş birliği"
+    gorsel="darulaceze-yerleske"
+    ozet="Darülaceze Başkanlığı ile iş birliği içinde, Okmeydanı Tarihî Yerleşkesi’nin 2026-2027 sosyal yatırım projelerine kurumsal destek buluşturuyoruz."
+  />
+
+  <section class="bolum" style="padding-bottom:56px">
+    <div class="kap tanitim dar-tanitim">
+      <div>
+        <p class="ust-yazi">1895’ten bu yana</p>
+        <h2>130 yıllık şefkat mirasını geleceğe taşımak</h2>
+        <p class="buyuk">Darülaceze, 1895’ten bu yana bakıma ihtiyaç duyan bireylere barınma, bakım, sağlık ve sosyal yaşam hizmeti sunan, ülkemizin en köklü sosyal hizmet kurumlarından biridir.</p>
+        <p>Okmeydanı Tarihî Yerleşkesi için hazırlanan dönüşüm programı; bakım bloklarından rehabilitasyon merkezine, hamamdan teknik altyapıya kadar sakinlerin yaşam kalitesini doğrudan etkileyen projelerden oluşuyor. Her proje bağımsız olarak desteklenebiliyor.</p>
+        <p>Uluslararası İnsani Yaşam Derneği olarak bu projeleri desteklemek isteyen kurumları Darülaceze ile buluşturuyor, proje seçiminden protokole kadar süreci birlikte yürütüyoruz.</p>
+      </div>
+      <ul class="dar-rakam">
+        {darulaceze.rakamlar.map((r) => <li><strong>{r.sayi}</strong><span>{r.etiket}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bolum kum">
+    <div class="kap">
+      <div class="bolum-bas">
+        <div>
+          <p class="ust-yazi">2026-2027 yatırım programı</p>
+          <h2>Destek bekleyen projeler</h2>
+          <p>Sekiz proje, birbirinden bağımsız destek alanı olarak hazırlandı. Bütçeler tahminidir; kesin tutar teknik keşif ve protokol aşamasında belirlenir.</p>
+        </div>
+      </div>
+      <div class="dar-izgara">
+        {projeler.map((p) => (
+          <a class="dar-kart" href={`/darulaceze/${p.slug}`}>
+            <span class="dar-no">{p.no}</span>
+            <span class="ikon-kutu"><Ikon ad={p.ikon} /></span>
+            <small class="dar-alan">{p.alan}</small>
+            <h4>{p.kisaAd}</h4>
+            <p>{p.ozet}</p>
+            <dl>
+              <div><dt>Tahmini bütçe</dt><dd>{p.butce}</dd></div>
+              <div><dt>Süre</dt><dd>{p.sure}</dd></div>
+            </dl>
+            <span class="ok-link">Projeyi incele <Ikon ad="ok" boyut={18} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum">
+    <div class="kap">
+      <div class="bolum-bas"><div><p class="ust-yazi">Dönüşüm vizyonu</p><h2>Dört ana hedef</h2></div></div>
+      <ol class="adimlar" style="list-style:none;padding:0;margin:0">
+        {hedefler.map(([b, m]) => <li><h3>{b}</h3><p>{m}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bolum kum">
+    <div class="kap">
+      <div class="bolum-bas">
+        <div>
+          <p class="ust-yazi">Yerleşkede neler değişti?</p>
+          <h2>Tamamlanan ve devam eden projeler</h2>
+        </div>
+      </div>
+      <ul class="dar-liste">
+        {tamamlananlar.map((t) => (
+          <li>
+            <span class:list={['dar-durum', { devam: t.durum !== 'Tamamlandı' }]}>{t.durum}</span>
+            <div><strong>{t.ad}</strong><p>{t.ozet}</p></div>
+            <time>{t.tarih}</time>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bolum">
+    <div class="kap">
+      <div class="bolum-bas"><div><p class="ust-yazi">Kurumunuz için</p><h2>İş birliğinin değeri</h2></div></div>
+      <div class="deger-liste dar-deger">{degerler.map(([b, m]) => <div><h3>{b}</h3><p>{m}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="bolum kum">
+    <div class="kap">
+      <div class="bolum-bas"><div><p class="ust-yazi">Adım adım</p><h2>Bağış ve iş birliği süreci</h2><p>Kurumsal katkının belirlenmesinden projenin tamamlanmasına kadar her adım protokole bağlı ve izlenebilir şekilde yürütülür.</p></div></div>
+      <ol class="adimlar" style="list-style:none;padding:0;margin:0">
+        {surec.map(([b, m]) => <li><h3>{b}</h3><p>{m}</p></li>)}
+      </ol>
+      <div class="uyari" style="margin-top:40px">
+        <strong>Bütçeler ve vergisel boyut hakkında</strong>
+        Sayfada yer alan tutarlar, mevcut proje kapsamı ve ön maliyet değerlendirmelerine dayanan tahmini bütçelerdir. Nihai bütçe, destek kararı aşamasında teknik keşif ve kesin maliyet çalışmalarıyla belirlenir. Darülaceze’ye yapılan kurumsal bağışların belgelendirilmesi ve yürürlükteki mevzuat kapsamındaki vergisel uygulamalar hakkında kurumunuza bilgi verilir.
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" id="basvuru">
+    <div class="kap metin-duzen" style="padding:0">
+      <div class="metin">
+        <h2>Bir proje için görüşelim</h2>
+        <p>Kurumunuzun sosyal sorumluluk önceliklerine uygun projeyi birlikte belirleyelim. Formu doldurun, proje kapsamı ve iş birliği koşulları için sizinle iletişime geçelim.</p>
+        <Form tur="kurumsal" />
+      </div>
+      <aside class="yan-kutu">
+        <h2>Darülaceze Başkanlığı</h2>
+        <p>{darulaceze.yerleske}</p>
+        <div class="iletisim-satir"><Ikon ad="konum" boyut={20} /><span>{darulaceze.adres}</span></div>
+        <a class="iletisim-satir" href={`tel:${darulaceze.telefon.replace(/\s/g, '')}`}><Ikon ad="telefon" boyut={20} /><span>{darulaceze.telefon}</span></a>
+        <a class="iletisim-satir" href={darulaceze.web} target="_blank" rel="noopener"><Ikon ad="paylas" boyut={20} /><span>darulaceze.gov.tr</span></a>
+      </aside>
+    </div>
+  </section>
+</Sayfa>
